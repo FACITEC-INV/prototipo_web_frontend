@@ -1,5 +1,6 @@
 import { $authToken } from "../auth/token";
 import { notify } from "../notification/notify";
+import { $detailDevice, $detailOpen } from "./detailStatus";
 import { loadFormStatus, resetFormStatus } from "./formStatus";
 import { $tableData, $reloadTableData, $searchTerm } from "./tableStatus";
 
@@ -28,6 +29,11 @@ export const fetchTableData = async () => {
       console.error('[table-action] Error en el servidor:', response);
       return;
     }
+    console.log()
+    console.log()
+    console.log(response)
+    console.log()
+    console.log()
     $tableData.set(response.reverse());
   } catch (error) {
     console.error('[table-action] Error al obtener los datos:', error.message);
@@ -149,6 +155,22 @@ export const handelSearch = async term => {
   }
 };
 
+
+/**
+ * Maneja la acción de ver el detalle de un dispositivo de la tabla.
+ * Toma el dispositivo de los datos ya cargados y abre el modal de detalle.
+ * @param {string} id - El ID del dispositivo a mostrar.
+ */
+export const handleShowDetail = id => {
+  const disp = $tableData.get().find(d => d.id === id);
+  if (!disp) {
+    notify('No se encontró el dispositivo a mostrar', 'error');
+    console.error('[table-action] No se encontró el dispositivo a mostrar:', id);
+    return;
+  }
+  $detailDevice.set(disp);
+  $detailOpen.set(true);
+};
 
 
 

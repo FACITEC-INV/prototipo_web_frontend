@@ -1,7 +1,7 @@
 "use client";
 
 import { $isLoading } from "@/stores/dispositivos/formStatus";
-import { handelSearch, handleDelete, handleEdit } from "@/stores/dispositivos/tableActions";
+import { handelSearch, handleDelete, handleEdit, handleShowDetail } from "@/stores/dispositivos/tableActions";
 import { $searchTerm, $tableData } from "@/stores/dispositivos/tableStatus";
 import { useStore } from "@nanostores/react";
 
@@ -32,14 +32,15 @@ const Table = () => {
           </div>
         </div>
         <div className="max-h-77 overflow-y-auto overflow-x-hidden rounded-box border border-base-content/5 bg-base-200">
-          <table className="table">
+          <table className="table table-fixed">
             <thead>
               <tr>
-                <th>#</th>
-                <th>Cod.</th>
-                <th>Río</th>
-                <th>Ubicación</th>
-                <th>Intervalo</th>
+                <th className="w-10">#</th>
+                <th className="w-45">Cod.</th>
+                <th className="w-50">Río</th>
+                <th className="w-25">Intervalo</th>
+                <th className="w-45">Ubicación</th>
+                <th className="w-45">Token</th>
                 <th>Ult.Conexión</th>
                 <th>Acciones</th>
               </tr>
@@ -49,13 +50,29 @@ const Table = () => {
                 data.map((i, index) => (
                   <tr key={i.id} className="hover:bg-base-300">
                     <td>{index + 1}</td>
-                    <td>{i.id}</td>
-                    <td>{i.rio}</td>
-                    <td>{i.ubicacion}</td>
+                    <td className="truncate">{i.id}</td>
+                    <td className="truncate">{i.rio}</td>
                     <td>{i.intervaloActualizacion}</td>
+                    <td className="truncate">{i.ubicacion}</td>
+                    <td className="truncate">{i.token}</td>
                     <td>{i.ultimaConexion ? i.ultimaConexion : '---'}</td>
                     <td>
-                      <div className="tooltip tooltip-left" data-tip="Editar">
+                      <div className="tooltip tooltip-top" data-tip="Ver detalle">
+                        <button
+                          className="btn btn-soft btn-xs btn-info"
+                          onClick={() => handleShowDetail(i.id)}
+                          disabled={isLoading}
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-eye-share">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                            <path d="M12.597 17.981a9.467 9.467 0 0 1 -.597 .019c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.205 .342 -.415 .67 -.63 .983" />
+                            <path d="M16 22l5 -5" />
+                            <path d="M21 21.5v-4.5h-4.5" />
+                          </svg>
+                        </button>
+                      </div>
+                      <div className="tooltip tooltip-top" data-tip="Editar">
                         <button
                           className="btn btn-soft btn-xs btn-primary"
                           onClick={() => handleEdit(i.id)}
@@ -64,7 +81,7 @@ const Table = () => {
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-pencil"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" /><path d="M13.5 6.5l4 4" /></svg>
                         </button>
                       </div>
-                      <div className="tooltip tooltip-right" data-tip="Eliminar">
+                      <div className="tooltip tooltip-top" data-tip="Eliminar">
                         <button
                           className="btn btn-soft btn-xs btn-secondary"
                           onClick={() => handleDelete(i.id)}
