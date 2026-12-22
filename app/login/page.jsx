@@ -39,7 +39,7 @@ const Login = () => {
                   placeholder="Username"
                   onChange={(e) => setUsername(e.target.value)}
                   value={username}
-                  className="input"
+                  className="input w-[100%]"
                   required
                   minLength={4}
                   autoComplete="off"
@@ -53,7 +53,7 @@ const Login = () => {
                   type="password"
                   placeholder="Password"
                   onChange={(e) => setPassword(e.target.value)}
-                  className="input"
+                  className="input w-[100%]"
                   value={password}
                   autoComplete="off"
                   required

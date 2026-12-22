@@ -34,11 +34,15 @@ export const addChart = param => {
   const devicesData = $selectedRiosList.get();
   const series = seriesGen(param, devicesData, dataRead);
   const yaxis = yaxisGen(param, qualityRanges);
-  const annotations = annotationsGen(param, qualityRanges);
+  // const annotations = annotationsGen(param, qualityRanges);
   const title = { text: param.desc };
   const id = param.cod;
   const xaxis = xaxisGen(series);
-  const newChart = { id, ...chartsOptions, title, xaxis, yaxis, series, annotations };
+
+  // INFO: se ocutan las anotaciones
+  // const newChart = { id, ...chartsOptions, title, xaxis, yaxis, series, annotations };
+  const newChart = { id, ...chartsOptions, title, xaxis, yaxis, series,  };
+
   $chartsData.set([...$chartsData.get(), newChart]);
 };
 
