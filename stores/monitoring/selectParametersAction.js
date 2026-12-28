@@ -1,9 +1,9 @@
 import { addChart, removeChart } from "./chartsDataStatus";
-import { $paramsStatus } from "./selectParametrosStatus";
+import { $paramsStatus } from "./selectParametersStatus";
 
-export const toggleParams = (cod) => {
+export const toggleParams = (code) => {
   const params = $paramsStatus.get()
-  const index = params.findIndex(p => p.cod === cod);
+  const index = params.findIndex(p => p.code === code);
   const param = params[index];
   const paramIsChecked = param.isChecked;
   $paramsStatus.setKey(`${index}.isChecked`, !paramIsChecked)

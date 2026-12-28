@@ -15,7 +15,7 @@ export const $PASSWORD_PLACEHOLDER = '**********';
  * @param {Object} values - Los valores del formulario a cargar.
  * @param {boolean} [nuevo=true] - Indica si es un nuevo registro.
  */
-export function loadFormStatus(values, esnuevo = true) {
+export function loadFormStatus(values, esisNew = true) {
   $fieldsStatus.set({
     id: values.id ?? '',
     fullName: values.fullName ?? '',

@@ -1,11 +1,11 @@
 'use client'
 
-import { handleDayInputChange, handleMonthInputChange, handleYearInputChange } from "@/stores/monitoreo/dateInputAction";
+import { handleDayInputChange, handleMonthInputChange, handleYearInputChange } from "@/stores/monitoring/dateInputAction";
 import {
   $currentYearStatus, $dayStatus,
   $errorsDateInputStatus, $monthStatus,
   $yearsStatus
-} from "@/stores/monitoreo/dateInputStatus";
+} from "@/stores/monitoring/dateInputStatus";
 import { useStore } from "@nanostores/react";
 
 const DateInput = () => {

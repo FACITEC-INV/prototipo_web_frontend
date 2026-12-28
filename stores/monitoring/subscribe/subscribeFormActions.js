@@ -1,11 +1,12 @@
-import { $errorsStatus, $fieldsStatus, $isLoading, resetFormStatus } from "./subscribeFromStatus";
+import { apiFetch as fetch } from "@/lib/api";
+import { $errorsStatus, $fieldsStatus, $isLoading, resetFormStatus } from "./subscriptionFormState";
 import { validateForm } from "./subscribeFormValidator";
 import { notify } from "@/stores/notification/notify";
 
-const URLBASE = process.env.NEXT_PUBLIC_API_BASE + '/suscripciones';
+const URLBASE = process.env.NEXT_PUBLIC_API_BASE + '/subscriptions';
 
 /**
- * Maneja el envío de datos de suscripciones.
+ * Maneja el envío de datos de subscriptions.
  * Controla y envía los datos al backend.
  * @param {Event} ev - El evento de envío del formulario.
  */
@@ -53,7 +54,7 @@ export const handleSubmit = async (ev) => {
 
 /**
  * Maneja el cambio de un campo en el formulario.
- * @param {string} field - El nombre del campo que cambió.
+ * @param {string} field - El name del campo que cambió.
  * @param {any} value - El nuevo valor del campo.
  */
 export function handleFieldChange(field, value) {

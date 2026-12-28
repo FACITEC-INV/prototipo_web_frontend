@@ -191,3 +191,21 @@ La aplicación estará disponible en `http://localhost:3000` (o el puerto que co
 Este proyecto está licenciado bajo los términos de la Licencia Pública General de GNU v3.0. Consulta [LICENSE.md](LICENSE.md) para más detalles.
 
 
+## Current language and data contract (2026-12-28)
+
+Code and API properties use English names. The interface remains Spanish by
+default, including Spanish public routes. Domain stores live under `stores/devices`
+and `stores/monitoring`. `lib/api.js` centralizes response decoding and supports
+the canonical `data`/`error.code` envelope and legacy `response` field.
+
+Canonical parameters are `ph`, `do`, `ec`, `tds`, `turb`, `temp`.
+`lib/parameters.js` defines Spanish labels and units; `lib/i18n` contains the
+Spanish defaults and error dictionary for later multilingual work.
+Null sensor values remain gaps in chart data and do not become zero.
+
+Run `pnpm test` and `pnpm build`. The backend's
+`scripts/run-communication-tests.ps1` also executes the real frontend stores
+against the running test API and checks all six chart series. This is a network
+and data-flow test, not full browser interaction coverage.
+Set `NEXT_PUBLIC_API_BASE` to the intended backend before compiling a deployment.
+

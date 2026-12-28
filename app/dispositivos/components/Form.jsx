@@ -1,12 +1,12 @@
 "use client";
 
-import { handleFieldChange, handleSubmit } from "@/stores/dispositivos/formActions";
-import { $errorsStatus, $fieldsStatus, $isLoading, $isNew, resetFormStatus } from "@/stores/dispositivos/formStatus";
+import { handleFieldChange, handleSubmit } from "@/stores/devices/formActions";
+import { $errorsStatus, $fieldsStatus, $isLoading, $isNew, resetFormStatus } from "@/stores/devices/formStatus";
 import { useStore } from "@nanostores/react";
 import { useEffect, useState } from "react";
 
 const Form = () => {
-  const { id, rio, ubicacion, intervaloActualizacion } = useStore($fieldsStatus);
+  const { id, riverName, location, syncIntervalMinutes } = useStore($fieldsStatus);
   const isLoading = useStore($isLoading);
   const errors = useStore($errorsStatus);
   const isNew = useStore($isNew);
@@ -41,13 +41,13 @@ const Form = () => {
                 type="text"
                 placeholder="Ingrese el río"
                 className="input input-sm"
-                value={rio ?? ''}
-                onInput={(e) => { handleFieldChange('rio', e.target.value) }}
+                value={riverName ?? ''}
+                onInput={(e) => { handleFieldChange('riverName', e.target.value) }}
                 disabled={isLoading}
                 required
               />
             </div>
-            {errors.rio && <span className="text-xs text-error mt-1">{errors.rio}</span>}
+            {errors.riverName && <span className="text-xs text-error mt-1">{errors.riverName}</span>}
           </div>
           <div className="mb-3">
             <div className="floating-label">
@@ -56,21 +56,21 @@ const Form = () => {
                 type="text"
                 placeholder="Ingrese la ubicación"
                 className="input input-sm"
-                value={ubicacion ?? ''}
-                onInput={(e) => { handleFieldChange('ubicacion', e.target.value) }}
+                value={location ?? ''}
+                onInput={(e) => { handleFieldChange('location', e.target.value) }}
                 disabled={isLoading}
                 required
               />
             </div>
-            {errors.ubicacion && <span className="text-xs text-error mt-1">{errors.ubicacion}</span>}
+            {errors.location && <span className="text-xs text-error mt-1">{errors.location}</span>}
           </div>
           <div className="mb-3">
             <div className="floating-label">
               <span>Intérvalo de atualización</span>
               <select
                 className="select select-sm"
-                value={intervaloActualizacion ?? ''}
-                onChange={(e) => { handleFieldChange('intervaloActualizacion', e.target.value) }}
+                value={syncIntervalMinutes ?? ''}
+                onChange={(e) => { handleFieldChange('syncIntervalMinutes', e.target.value) }}
                 disabled={isLoading}
                 required
               >
@@ -83,7 +83,7 @@ const Form = () => {
                 <option value="60">60 minutos</option>
               </select>
             </div>
-            {errors.intervaloActualizacion && <span className="text-xs text-error mt-1">{errors.intervaloActualizacion}</span>}
+            {errors.syncIntervalMinutes && <span className="text-xs text-error mt-1">{errors.syncIntervalMinutes}</span>}
           </div>
 
           <div className="flex flex-row justify-center gap-2 mt-5">

@@ -33,7 +33,7 @@ const Login = () => {
           <form className="form-control gap-2" onSubmit={handleSubmit}>
             <div className="mb-3">
               <div className="floating-label">
-                <span>Username</span>
+                <span>Nombre de usuario</span>
                 <input
                   type="text"
                   placeholder="Username"

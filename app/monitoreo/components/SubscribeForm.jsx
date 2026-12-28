@@ -1,9 +1,9 @@
-import { handleFieldChange, handleSubmit } from "@/stores/monitoreo/subscribe/subscribeFormActions";
-import { $errorsStatus, $fieldsStatus, $isLoading } from "@/stores/monitoreo/subscribe/subscribeFromStatus";
+import { handleFieldChange, handleSubmit } from "@/stores/monitoring/subscribe/subscribeFormActions";
+import { $errorsStatus, $fieldsStatus, $isLoading } from "@/stores/monitoring/subscribe/subscriptionFormState";
 import { useStore } from "@nanostores/react";
 
 const SubscribeForm = () => {
-  const { nombre, organizacion, correo } = useStore($fieldsStatus);
+  const { name, organization, email } = useStore($fieldsStatus);
   const isLoading = useStore($isLoading);
   const errors = useStore($errorsStatus)
 
@@ -21,14 +21,14 @@ const SubscribeForm = () => {
                 type="text"
                 placeholder="Ingrese su nombre"
                 className="input input-sm w-full"
-                value={nombre}
-                onInput={e => { handleFieldChange('nombre', e.target.value) }}
+                value={name}
+                onInput={e => { handleFieldChange('name', e.target.value) }}
                 disabled={isLoading}
                 required
               />
             </div>
           </div>
-          {errors.nombre && <span className="text-xs text-error mt-1">{errors.nombre}</span>}
+          {errors.name && <span className="text-xs text-error mt-1">{errors.name}</span>}
           <div className="mb-3">
             <div className="floating-label">
               <span>Organización</span>
@@ -36,13 +36,13 @@ const SubscribeForm = () => {
                 type="text"
                 placeholder="Ingrese su organización"
                 className="input input-sm w-full"
-                value={organizacion}
-                onInput={e => { handleFieldChange('organizacion', e.target.value) }}
+                value={organization}
+                onInput={e => { handleFieldChange('organization', e.target.value) }}
                 disabled={isLoading}
                 required
               />
             </div>
-            {errors.organizacion && <span className="text-xs text-error mt-1">{errors.organizacion}</span>}
+            {errors.organization && <span className="text-xs text-error mt-1">{errors.organization}</span>}
           </div>
           <div className="mb-3">
             <div className="floating-label">
@@ -51,13 +51,13 @@ const SubscribeForm = () => {
                 type="email"
                 placeholder="Ingrese su correo electrónico"
                 className="input input-sm w-full"
-                value={correo}
-                onInput={e => { handleFieldChange('correo', e.target.value) }}
+                value={email}
+                onInput={e => { handleFieldChange('email', e.target.value) }}
                 disabled={isLoading}
                 required
               />
             </div>
-            {errors.correo && <span className="text-xs text-error mt-1">{errors.correo}</span>}
+            {errors.email && <span className="text-xs text-error mt-1">{errors.email}</span>}
           </div>
 
           <div className="flex flex-row justify-center gap-2 mt-5">

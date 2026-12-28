@@ -1,5 +1,5 @@
 'use client';
-import { $allDispositivos } from '@/stores/monitoreo/selectDispositivosStatus';
+import { $allDevices } from '@/stores/monitoring/selectDevicesStatus';
 import { useStore } from '@nanostores/react';
 import L from 'leaflet';
 import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
@@ -14,7 +14,7 @@ L.Icon.Default.mergeOptions({
 });
 
 const DevicesMap = () => {
-  const devicesState = useStore($allDispositivos);
+  const devicesState = useStore($allDevices);
   return (
     <div className="card bg-neutral-200 shadow-sm">
       <div className="card-body h-[400px] rounded-lg shadow-md p-2">
@@ -31,9 +31,9 @@ const DevicesMap = () => {
             />
             {
               devicesState.map(d => (
-                <Marker key={`mark-${d.ubicacion.replaceAll(' ', '')}`} position={d.ubicacion.replaceAll(',', '').split(' ')}>
+                <Marker key={`mark-${d.location.replaceAll(' ', '')}`} position={d.location.replaceAll(',', '').split(' ')}>
                   <Popup>
-                    {d.rio}
+                    {d.riverName}
                   </Popup>
                 </Marker>
 

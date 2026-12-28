@@ -1,10 +1,10 @@
-'use client'
+'use client';
 
-import { toggleParams } from "@/stores/monitoreo/selectParametrosAction";
-import { $errorParams, $paramsStatus } from "@/stores/monitoreo/selectParametrosStatus"
+import { toggleParams } from "@/stores/monitoring/selectParametersAction";
+import { $errorParams, $paramsStatus } from "@/stores/monitoring/selectParametersStatus"
 import { useStore } from "@nanostores/react"
 
-const SelectParametros = () => {
+const SelectParameters = () => {
   const params = useStore($paramsStatus);
   const error = useStore($errorParams);
   return (
@@ -15,19 +15,19 @@ const SelectParametros = () => {
           {error && <span className="text-xs text-error mt-1">{error}</span>}
           {params.map((p, i) => (
             <label
-              htmlFor={p.cod}
-              key={`${p.cod}-${i}`}
+              htmlFor={p.code}
+              key={`${p.code}-${i}`}
               className="flex justify-between items-center mb-2"
             >
-              {p.desc}
+              {p.label}
               <input
                 type="checkbox"
                 className="toggle toggle-info"
-                id={p.cod}
-                value={p.cod}
+                id={p.code}
+                value={p.code}
                 disabled={false}
                 checked={p.isChecked}
-                onChange={e => toggleParams(p.cod, e.target.value)}
+                onChange={e => toggleParams(p.code, e.target.value)}
               />
             </label>
           ))}
@@ -37,4 +37,4 @@ const SelectParametros = () => {
   )
 }
 
-export default SelectParametros
+export default SelectParameters

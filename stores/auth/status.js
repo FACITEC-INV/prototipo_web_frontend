@@ -6,10 +6,10 @@ import { handleLogout } from "./actions";
 /** Estado que almacena el rol del usuario. */
 export const $userRole = atom('')
 
-/** Estado que almacena el nombre completo del usuario. */
+/** Estado que almacena el name completo del usuario. */
 export const $userFullName = atom('');
 
-/** Estado que almacena el nombre de usuario. */
+/** Estado que almacena el name de usuario. */
 export const $userName = atom('');
 
 /** Estado que indica si el usuario está autenticado. */

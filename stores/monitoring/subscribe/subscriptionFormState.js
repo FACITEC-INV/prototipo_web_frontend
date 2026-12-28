@@ -1,7 +1,7 @@
 import { atom, map } from 'nanostores';
 
-const emptyFields = { nombre: '', organizacion: '', correo: '' }
-const emptyErrors = { nombre: '', organizacion: '', correo: '' }
+const emptyFields = { name: '', organization: '', email: '' }
+const emptyErrors = { name: '', organization: '', email: '' }
 
 export const $fieldsStatus = map({ ...emptyFields });
 export const $errorsStatus = map({ ...emptyErrors });

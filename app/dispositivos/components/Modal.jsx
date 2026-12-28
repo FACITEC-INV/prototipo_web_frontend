@@ -2,7 +2,7 @@
 
 import { useStore } from "@nanostores/react";
 import { useEffect, useRef } from "react";
-import { $detailDevice, $detailOpen } from "@/stores/dispositivos/detailStatus";
+import { $detailDevice, $detailOpen } from "@/stores/devices/detailStatus";
 import { notify } from "@/stores/notification/notify";
 
 /**
@@ -83,7 +83,7 @@ const Modal = () => {
   };
 
   /**
-   * Copia un valor al portapapeles con fallback para contextos sin API moderna.
+   * Copia un valor al portapapeles ec fallback para contextos sin API moderna.
    * @param {string} value - Valor a copiar.
    * @param {string} label - Nombre del campo para los avisos.
    */
@@ -150,13 +150,13 @@ const Modal = () => {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <span className="text-xs font-semibold uppercase opacity-60">Río</span>
-              <p className="break-words">{device?.rio || '---'}</p>
+              <p className="break-words">{device?.riverName || '---'}</p>
             </div>
             <div>
               <span className="text-xs font-semibold uppercase opacity-60">Intervalo de actualización</span>
               <p>
-                {device?.intervaloActualizacion != null
-                  ? `${device.intervaloActualizacion} min`
+                {device?.syncIntervalMinutes != null
+                  ? `${device.syncIntervalMinutes} min`
                   : '---'}
               </p>
             </div>
@@ -165,14 +165,14 @@ const Modal = () => {
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold uppercase opacity-60">Ubicación</span>
-              <CopyButton value={device?.ubicacion} label="Ubicación" tip="Copiar ubicación" onCopy={handleCopy} />
+              <CopyButton value={device?.location} label="Ubicación" tip="Copiar ubicación" onCopy={handleCopy} />
             </div>
-            <p className="mt-1 break-all">{device?.ubicacion || '---'}</p>
+            <p className="mt-1 break-all">{device?.location || '---'}</p>
           </div>
 
           <div>
             <span className="text-xs font-semibold uppercase opacity-60">Última conexión</span>
-            <p>{device?.ultimaConexion ? device.ultimaConexion : '---'}</p>
+            <p>{device?.lastConnectedAt ? device.lastConnectedAt : '---'}</p>
           </div>
 
           <div>

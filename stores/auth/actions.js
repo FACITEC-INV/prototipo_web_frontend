@@ -1,3 +1,4 @@
+import { apiFetch as fetch } from "@/lib/api";
 import { $authToken, clearAuthToken, setAuthToken } from "./token";
 import { setUserStatus } from "./status";
 

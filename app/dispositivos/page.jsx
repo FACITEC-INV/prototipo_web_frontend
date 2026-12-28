@@ -7,9 +7,9 @@ import Table from "./components/Table";
 import { useEffect } from "react";
 import { $isAuthenticated } from "@/stores/auth/status";
 import { useStore } from "@nanostores/react";
-import { $reloadTableData } from "@/stores/dispositivos/tableStatus";
+import { $reloadTableData } from "@/stores/devices/tableStatus";
 
-const Dispositivos = () => {
+const Devices = () => {
   const isAuthenticated = useStore($isAuthenticated);
 
   useEffect(() => {
@@ -33,5 +33,5 @@ const Dispositivos = () => {
     </AuthGuard>
   )
 }
-export default Dispositivos;
+export default Devices;
 

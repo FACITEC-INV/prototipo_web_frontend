@@ -37,7 +37,7 @@ const Table = () => {
               <tr>
                 <th>#</th>
                 <th>FullName</th>
-                <th>Username</th>
+                <th>Nombre de usuario</th>
                 <th>Role</th>
                 <th>Acciones</th>
               </tr>

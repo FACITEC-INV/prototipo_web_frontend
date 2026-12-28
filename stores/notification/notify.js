@@ -1,4 +1,4 @@
-const { atom } = require("nanostores");
+import { atom } from "nanostores";
 
 export const $notifcations = atom([]);
 

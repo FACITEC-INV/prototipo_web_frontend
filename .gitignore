@@ -44,3 +44,8 @@ next-env.d.ts
 GEMINI.md
 TODO.md
 .antigravitycli
+build-contract.log
+
+# Local change reports
+*_changes.txt
+csv_header_migration_report.json

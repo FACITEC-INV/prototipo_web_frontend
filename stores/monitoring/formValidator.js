@@ -1,8 +1,8 @@
-const {
+import {
   $currentYearStatus, $errorsDateInputStatus,
   $currentMonthStatus, $yearsStatus,
   $currentDayStatus, $monthStatus,
-} = require("./dateInputStatus");
+} from "./dateInputStatus";
 
 export const yearIsValid = year => {
   if (!year) {

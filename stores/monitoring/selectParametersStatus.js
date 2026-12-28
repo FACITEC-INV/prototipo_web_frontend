@@ -1,17 +1,11 @@
+import { parameters } from "@/lib/parameters";
 import { deepMap } from "@nanostores/deepmap";
-import { $dispositivosStatus, $selectedRiosList } from "./selectDispositivosStatus";
+import { $devicesStatus, $selectedRiversList } from "./selectDevicesStatus";
 
-const { effect, atom } = require("nanostores");
+import { effect, atom } from "nanostores";
 
-/** Parámetros disponibles para monitoreo */
-const params = [
-  { cod: 'con', desc: 'Conductividad', isChecked: true },
-  { cod: 'od', desc: 'Oxigeno disuelto', isChecked: false },
-  { cod: 'ph', desc: 'pH', isChecked: false },
-  { cod: 'tem', desc: 'Temperatura', isChecked: false },
-  { cod: 'tsd', desc: 'Total de solidos disueltos', isChecked: false },
-  { cod: 'tur', desc: 'Turbidéz', isChecked: false },
-];
+/** Parámetros disponibles para monitoring */
+const params = parameters.map((parameter, index) => ({ ...parameter, isChecked: index === 0 }));
 
 /** Estado global de los parámetros seleccionados */
 export const $paramsStatus = deepMap(params);
@@ -23,7 +17,7 @@ export const $errorParams = atom('');
  * Controla los cambios del selector de parámetros
  * según el selecctor de ríos.
  */
-effect([$selectedRiosList], list => {
+effect([$selectedRiversList], list => {
   if (list.length === 0) {
     $paramsStatus.get().findIndex((p, i) => {
       $paramsStatus.setKey(`${i}.isChecked`, false);
@@ -39,7 +33,7 @@ effect([$selectedRiosList], list => {
 });
 
 /** Controla los cambios en el selector de parámetros */
-effect([$paramsStatus, $dispositivosStatus], (params, disp) => {
+effect([$paramsStatus, $devicesStatus], (params, disp) => {
   $errorParams.set('');
   let checked = false;
   params.forEach(p => {

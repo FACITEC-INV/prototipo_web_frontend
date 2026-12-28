@@ -1,13 +1,14 @@
-import { $errorSelectDispositivosStatus, $selectedRiosList } from './selectDispositivosStatus';
-import { $errorParams, } from './selectParametrosStatus';
+import { apiFetch as fetch } from "@/lib/api";
+import { $errorSelectDevicesStatus, $selectedRiversList } from './selectDevicesStatus';
+import { $errorParams, } from './selectParametersStatus';
 import { $dayStatus, $errorsDateInputStatus, $monthStatus, $yearsStatus } from './dateInputStatus';
-import { $isQueryLoading, $monitoreoData, $queryError } from './queryStatus';
+import { $isQueryLoading, $monitoringData, $queryError } from './queryStatus';
 import { notify } from '../notification/notify';
 
-const BASE_API_URL = `${process.env.NEXT_PUBLIC_API_BASE}/lecturas/promedios`;
+const BASE_API_URL = `${process.env.NEXT_PUBLIC_API_BASE}/readings/averages`;
 
 /**
- * Maneja el envío del formulario de consulta de datos de monitoreo.
+ * Maneja el envío del formulario de consulta de datos de monitoring.
  * @param {Event} [e] - Evento del formulario (opcional).
  */
 export const handleQuerySubmit = async (e) => {
@@ -18,7 +19,7 @@ export const handleQuerySubmit = async (e) => {
     notify('Por favor, corrija los errores en la fecha.', 'warn');
     return;
   }
-  if ($errorSelectDispositivosStatus.get()) {
+  if ($errorSelectDevicesStatus.get()) {
     notify('Por favor, corrija los errores en la selección de ríos.', 'warn');
     return;
   }
@@ -28,26 +29,26 @@ export const handleQuerySubmit = async (e) => {
   }
 
   $isQueryLoading.set(true);
-  $monitoreoData.set({});
+  $monitoringData.set({});
   $queryError.set(null);
 
   try {
-    const riosSeleccionados = $selectedRiosList.get().map(rio => rio.ubicacion);
-    const fecha = {
+    const selectedLocations = $selectedRiversList.get().map(riverName => riverName.location);
+    const date = {
       year: $yearsStatus.get(),
       month: $monthStatus.get(),
       day: $dayStatus.get()
     };
 
-    const resultsByUbicacion = {};
+    const resultsByLocation = {};
 
-    for (const ubicacion of riosSeleccionados) {
+    for (const location of selectedLocations) {
       const queryParams = new URLSearchParams({
-        ubicacion: ubicacion,
-        year: fecha.year,
+        location: location,
+        year: date.year,
       });
-      if (fecha.month && fecha.month !== 0) queryParams.append('month', fecha.month);
-      if (fecha.day && fecha.day !== 0) queryParams.append('day', fecha.day);
+      if (date.month && date.month !== 0) queryParams.append('month', date.month);
+      if (date.day && date.day !== 0) queryParams.append('day', date.day);
 
       const fullUrl = `${BASE_API_URL}?${queryParams.toString()}`;
 
@@ -55,18 +56,18 @@ export const handleQuerySubmit = async (e) => {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || `Error al consultar datos para ${ubicacion}.`);
+        throw new Error(data.response || `Error al consultar datos para ${location}.`);
       }
 
       // Agrupar resultados por ubicación
       if (data.response && data.response.length > 0) {
-        resultsByUbicacion[ubicacion] = data.response;
+        resultsByLocation[location] = data.response;
       }
     }
 
-    $monitoreoData.set(resultsByUbicacion);
+    $monitoringData.set(resultsByLocation);
 
-    if (Object.keys(resultsByUbicacion).length > 0) {
+    if (Object.keys(resultsByLocation).length > 0) {
       notify('Consulta realizada con éxito.', 'success');
     } else {
       notify('No se encontraron datos para los criterios seleccionados.', 'info');

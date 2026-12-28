@@ -3,26 +3,26 @@
 import { useEffect } from 'react';
 import { useStore } from '@nanostores/react';
 import DateInput from "./DateInput";
-import SelectParametros from "./SelectParametros";
-import SelectRios from "./SelectRios";
-import { handleQuerySubmit } from '@/stores/monitoreo/queryActions';
-import { $isQueryLoading } from '@/stores/monitoreo/queryStatus';
-import { $selectedRiosList } from '@/stores/monitoreo/selectDispositivosStatus';
-import { $isFormInvalid, $initialQueryMade } from '@/stores/monitoreo/formStatus';
+import SelectParameters from "./SelectParameters";
+import SelectRivers from "./SelectRivers";
+import { handleQuerySubmit } from '@/stores/monitoring/queryActions';
+import { $isQueryLoading } from '@/stores/monitoring/queryStatus';
+import { $selectedRiversList } from '@/stores/monitoring/selectDevicesStatus';
+import { $isFormInvalid, $initialQueryMade } from '@/stores/monitoring/formStatus';
 import Spinner from '@/commonComponents/Spinner';
 
 const QueryDataForm = () => {
   const isLoading = useStore($isQueryLoading);
   const isInvalid = useStore($isFormInvalid);
-  const selectedRios = useStore($selectedRiosList);
+  const selectedRivers = useStore($selectedRiversList);
   const initialQueryMade = useStore($initialQueryMade);
 
   useEffect(() => {
-    if (selectedRios.length > 0 && !initialQueryMade) {
+    if (selectedRivers.length > 0 && !initialQueryMade) {
       handleQuerySubmit();
       $initialQueryMade.set(true);
     }
-  }, [selectedRios, initialQueryMade]);
+  }, [selectedRivers, initialQueryMade]);
 
   return (
     <div className="w-full md:w-[35%] h-fit border border-gray-300 p-2 rounded shadow-lg">
@@ -31,8 +31,8 @@ const QueryDataForm = () => {
         className="flex flex-col gap-2"
         onSubmit={handleQuerySubmit}
       >
-        <SelectRios />
-        <SelectParametros />
+        <SelectRivers />
+        <SelectParameters />
         <DateInput />
         <button
           type="submit"

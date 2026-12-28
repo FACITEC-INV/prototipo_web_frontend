@@ -1,7 +1,7 @@
 import { atom, map } from "nanostores";
 
-const emptyFields = { id: '', rio: '', ubicacion: '', intervaloActualizacion: '0', ultimaConexion: '' }
-const emptyErrors = { rio: '', ubicacion: '', intervaloActualizacion: '' }
+const emptyFields = { id: '', riverName: '', location: '', syncIntervalMinutes: '0', lastConnectedAt: '' }
+const emptyErrors = { riverName: '', location: '', syncIntervalMinutes: '' }
 
 export const $fieldsStatus = map({ ...emptyFields });
 export const $errorsStatus = map({ ...emptyErrors });
@@ -13,15 +13,15 @@ export const $isLoading = atom(false)
  * @param {Object} values - Los valores del formulario a cargar.
  * @param {boolean} [nuevo=true] - Indica si es un nuevo registro.
  */
-export function loadFormStatus(values, nuevo = true) {
+export function loadFormStatus(values, isNew = true) {
   $fieldsStatus.set({
     id: values.id ?? '',
-    rio: values.rio ?? '',
-    ubicacion: values.ubicacion ?? '',
-    intervaloActualizacion: values.intervaloActualizacion ?? '0',
-    ultimaConexion: values.ultimaConexion ?? ''
+    riverName: values.riverName ?? '',
+    location: values.location ?? '',
+    syncIntervalMinutes: values.syncIntervalMinutes ?? '0',
+    lastConnectedAt: values.lastConnectedAt ?? ''
   })
-  $isNew.set(nuevo)
+  $isNew.set(isNew)
 }
 
 /**

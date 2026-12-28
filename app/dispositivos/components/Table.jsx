@@ -1,8 +1,8 @@
 "use client";
 
-import { $isLoading } from "@/stores/dispositivos/formStatus";
-import { handelSearch, handleDelete, handleEdit, handleShowDetail } from "@/stores/dispositivos/tableActions";
-import { $searchTerm, $tableData } from "@/stores/dispositivos/tableStatus";
+import { $isLoading } from "@/stores/devices/formStatus";
+import { handelSearch, handleDelete, handleEdit, handleShowDetail } from "@/stores/devices/tableActions";
+import { $searchTerm, $tableData } from "@/stores/devices/tableStatus";
 import { useStore } from "@nanostores/react";
 
 const Table = () => {
@@ -16,7 +16,7 @@ const Table = () => {
 
         <div className="flex">
           <div className="basis-2/3">
-            <h2 className="card-title justify-center">Dispositivos registrados</h2>
+            <h2 className="card-title justify-center">Devices registrados</h2>
           </div>
           <div className="basis-2/3">
             <label className="input input-sm">
@@ -51,11 +51,11 @@ const Table = () => {
                   <tr key={i.id} className="hover:bg-base-300">
                     <td>{index + 1}</td>
                     <td className="truncate">{i.id}</td>
-                    <td className="truncate">{i.rio}</td>
-                    <td>{i.intervaloActualizacion}</td>
-                    <td className="truncate">{i.ubicacion}</td>
+                    <td className="truncate">{i.riverName}</td>
+                    <td>{i.syncIntervalMinutes}</td>
+                    <td className="truncate">{i.location}</td>
                     <td className="truncate">{i.token}</td>
-                    <td>{i.ultimaConexion ? i.ultimaConexion : '---'}</td>
+                    <td>{i.lastConnectedAt ? i.lastConnectedAt : '---'}</td>
                     <td>
                       <div className="tooltip tooltip-top" data-tip="Ver detalle">
                         <button

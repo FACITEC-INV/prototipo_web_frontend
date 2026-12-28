@@ -2,22 +2,22 @@ import { atom, effect } from "nanostores";
 import { annotationsGen, seriesGen, xaxisGen, yaxisGen } from "./chartGenerators";
 import { $chartsOptions } from "./chartsConfigStatus";
 import { $qualityRanges } from "./qualityRangesStatus";
-import { $monitoreoData } from "./queryStatus";
-import { $selectedRiosList } from "./selectDispositivosStatus";
-import { $paramsStatus } from "./selectParametrosStatus";
+import { $monitoringData } from "./queryStatus";
+import { $selectedRiversList } from "./selectDevicesStatus";
+import { $paramsStatus } from "./selectParametersStatus";
 import { notify } from "../notification/notify";
 import { $initialQueryMade } from "./formStatus";
 
 /** Almacena los datos de los gráficos generados en el effect */
 export const $chartsData = atom([]);
 
-effect([$monitoreoData], (monitoreoData) => {
-  if (!monitoreoData || Object.keys(monitoreoData).length === 0) {
+effect([$monitoringData], (monitoringData) => {
+  if (!monitoringData || Object.keys(monitoringData).length === 0) {
     $chartsData.set([]);
     return;
   }
 
-  if (Object.keys(monitoreoData).length > 0 && $chartsData.get().length === 0) {
+  if (Object.keys(monitoringData).length > 0 && $chartsData.get().length === 0) {
     const params = $paramsStatus.get();
     const defaultSelectedParams = params.filter(p => p.isChecked);
     defaultSelectedParams.forEach(p => {
@@ -27,16 +27,16 @@ effect([$monitoreoData], (monitoreoData) => {
 });
 
 export const addChart = param => {
-  const dataRead = $monitoreoData.get();
+  const dataRead = $monitoringData.get();
   if (!dataRead || Object.keys(dataRead).length === 0) return;
   const qualityRanges = $qualityRanges.get();
   const chartsOptions = $chartsOptions.get();
-  const devicesData = $selectedRiosList.get();
+  const devicesData = $selectedRiversList.get();
   const series = seriesGen(param, devicesData, dataRead);
   const yaxis = yaxisGen(param, qualityRanges);
   // const annotations = annotationsGen(param, qualityRanges);
-  const title = { text: param.desc };
-  const id = param.cod;
+  const title = { text: `${param.label}${param.unit ? ` (${param.unit})` : ''}` };
+  const id = param.code;
   const xaxis = xaxisGen(series);
 
   // INFO: se ocutan las anotaciones
@@ -47,28 +47,28 @@ export const addChart = param => {
 };
 
 export const removeChart = param => {
-  $chartsData.set($chartsData.get().filter(chart => chart.id !== param.cod));
+  $chartsData.set($chartsData.get().filter(chart => chart.id !== param.code));
 };
 
-let previousRiosList = [...$selectedRiosList.get()];
+let previousRiversList = [...$selectedRiversList.get()];
 
-effect([$selectedRiosList], currenRiosList => {
-  if (currenRiosList.length === 0) {
+effect([$selectedRiversList], currenRiversList => {
+  if (currenRiversList.length === 0) {
     $chartsData.set([]);
-    $monitoreoData.set(null);
-    previousRiosList = [];
+    $monitoringData.set(null);
+    previousRiversList = [];
     return;
   }
-  const currenCount = currenRiosList.length;
-  const previousCount = previousRiosList.length;
+  const currenCount = currenRiversList.length;
+  const previousCount = previousRiversList.length;
   if (currenCount < previousCount) {
-    const removedRio = previousRiosList.find(
-      prev => !currenRiosList.some(curr => curr.ubicacion === prev.ubicacion)
+    const removedRiver = previousRiversList.find(
+      prev => !currenRiversList.some(curr => curr.location === prev.location)
     );
-    if (!removedRio) return;
+    if (!removedRiver) return;
     const currentCharts = $chartsData.get();
     const allNewSeries = currentCharts.map(chart =>
-      chart.series.filter(s => s.name !== removedRio.rio)
+      chart.series.filter(s => s.name !== removedRiver.riverName)
     );
     const flattenedSeries = allNewSeries.flat();
     const newXaxis = xaxisGen(flattenedSeries);
@@ -78,21 +78,21 @@ effect([$selectedRiosList], currenRiosList => {
     $chartsData.set(updatedCharts);
   } else if (currenCount > previousCount) {
     if(!$initialQueryMade.get()) {
-      previousRiosList = [...currenRiosList];
+      previousRiversList = [...currenRiversList];
       return;
     }
-    const addedRio = currenRiosList.find(
-      current => !previousRiosList.some(prev => prev.ubicacion === current.ubicacion)
+    const addedRiver = currenRiversList.find(
+      current => !previousRiversList.some(prev => prev.location === current.location)
     );
-    if (addedRio) {
-      const dataRead = $monitoreoData.get() || {};
-      if (dataRead.hasOwnProperty(addedRio.ubicacion)) {
+    if (addedRiver) {
+      const dataRead = $monitoringData.get() || {};
+      if (dataRead.hasOwnProperty(addedRiver.location)) {
         const currentCharts = $chartsData.get();
         const params = $paramsStatus.get();
         const updatedCharts = currentCharts.map(chart => {
-          const param = params.find(p => p.cod === chart.id);
+          const param = params.find(p => p.code === chart.id);
           if (!param) return chart;
-          const addedSeriesArr = seriesGen(param, [addedRio], dataRead);
+          const addedSeriesArr = seriesGen(param, [addedRiver], dataRead);
           if (addedSeriesArr.length === 0) return chart;
           const addedSeries = addedSeriesArr[0];
           const newFullSerries = [...chart.series, addedSeries];
@@ -108,5 +108,5 @@ effect([$selectedRiosList], currenRiosList => {
       }
     }
   }
-  previousRiosList = [...currenRiosList];
+  previousRiversList = [...currenRiversList];
 });

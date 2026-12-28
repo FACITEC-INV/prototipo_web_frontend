@@ -2,7 +2,7 @@ import { atom } from "nanostores";
 
 export const $qualityRanges = atom(
   {
-    con: [
+    ec: [
       {
         label: "Conductividad baja (Bajo contenido de minerales)",
         from: 0.0,
@@ -22,7 +22,7 @@ export const $qualityRanges = atom(
         color: "#FFD700"
       },
     ],
-    od: [
+    do: [
       {
         label: "Malo (Hipóxico)",
         from: 0.0,
@@ -68,7 +68,7 @@ export const $qualityRanges = atom(
         color: "#FF4D00"
       }
     ],
-    tem: [
+    temp: [
       {
         label: "Malo (Estrés Térmico)",
         from: 29.0,
@@ -94,7 +94,7 @@ export const $qualityRanges = atom(
         color: "#4169E1"
       }
     ],
-    tsd: [
+    tds: [
       {
         label: "Alto",
         from: 1001.0,
@@ -114,7 +114,7 @@ export const $qualityRanges = atom(
         color: "#00FF7F"
       },
     ],
-    tur: [
+    turb: [
       {
         label: "Baja (Buena penetración de luz)",
         from: 0.0,

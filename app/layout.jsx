@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/commonComponents/Navbar";
 import Footer from "@/commonComponents/Footer";
 import Notification from "@/commonComponents/Notification";
+import { DEFAULT_LOCALE } from "@/lib/i18n";
 
 
 import "./styles/globals.css";
@@ -23,7 +24,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
+    <html lang={DEFAULT_LOCALE}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`} >
         <Navbar />
         <Notification />

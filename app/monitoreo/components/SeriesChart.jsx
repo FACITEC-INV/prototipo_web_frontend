@@ -1,5 +1,5 @@
 'use client';
-import { $chartsData } from '@/stores/monitoreo/chartsDataStatus';
+import { $chartsData } from '@/stores/monitoring/chartsDataStatus';
 import { useStore } from '@nanostores/react';
 import dynamic from "next/dynamic";
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });

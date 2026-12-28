@@ -1,10 +1,11 @@
+import { apiFetch as fetch } from "@/lib/api";
 import { $authToken } from "../auth/token";
 import { notify } from "../notification/notify";
 import { $detailDevice, $detailOpen } from "./detailStatus";
 import { loadFormStatus, resetFormStatus } from "./formStatus";
 import { $tableData, $reloadTableData, $searchTerm } from "./tableStatus";
 
-const URLBASE = process.env.NEXT_PUBLIC_API_BASE + '/admin/dispositivos';
+const URLBASE = process.env.NEXT_PUBLIC_API_BASE + '/admin/devices';
 
 /**
  * Obtiene los datos para la tabla desde el servidor.
@@ -29,11 +30,6 @@ export const fetchTableData = async () => {
       console.error('[table-action] Error en el servidor:', response);
       return;
     }
-    console.log()
-    console.log()
-    console.log(response)
-    console.log()
-    console.log()
     $tableData.set(response.reverse());
   } catch (error) {
     console.error('[table-action] Error al obtener los datos:', error.message);
@@ -85,7 +81,7 @@ export const handleDelete = async id => {
       console.error('[table-action] No se encotró el dipostivo a eliminar',);
       return;
     }
-    const conf = confirm(`¿Está seguro de eliminar el dispositivo ${disp.rio} (${disp.ubicacion})?`);
+    const conf = confirm(`¿Está seguro de eliminar el device ${disp.riverName} (${disp.location})?`);
     if (!conf) {
       notify('Eliminación cancelada', 'info');
       return;
@@ -110,7 +106,7 @@ export const handleDelete = async id => {
     }
     resetFormStatus();
     $reloadTableData.set(true);
-    notify(`Se eliminó el dispositivo ${disp.rio} (${disp.ubicacion})`, 'success');
+    notify(`Se eliminó el device ${disp.riverName} (${disp.location})`, 'success');
   } catch (error) {
     console.error('[table-action] Error al eliminar los datos:', error.message);
     console.error(error);
@@ -157,9 +153,9 @@ export const handelSearch = async term => {
 
 
 /**
- * Maneja la acción de ver el detalle de un dispositivo de la tabla.
- * Toma el dispositivo de los datos ya cargados y abre el modal de detalle.
- * @param {string} id - El ID del dispositivo a mostrar.
+ * Maneja la acción de ver el detalle de un device de la tabla.
+ * Toma el device de los datos ya cargados y abre el modal de detalle.
+ * @param {string} id - El ID del device a mostrar.
  */
 export const handleShowDetail = id => {
   const disp = $tableData.get().find(d => d.id === id);

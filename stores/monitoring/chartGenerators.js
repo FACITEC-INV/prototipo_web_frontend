@@ -4,21 +4,21 @@ const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', '
  * Genera el array de series de datos para un único gráfico (un parámetro).
  * Itera sobre cada ubicación en los datos recibidos y crea un objeto de serie (una línea en el gráfico) para cada una.
  * @param {object} param - El objeto del parámetro individual para el que se generarán las series.
- * @param {Array<object>} devicesData - La lista de dispositivos/ríos seleccionados para encontrar el nombre del río.
- * @param {object} data - El objeto con todos los datos de monitoreo, con las ubicaciones como claves.
+ * @param {Array<object>} devicesData - La lista de devices/ríos seleccionados para encontrar el name del río.
+ * @param {object} data - El objeto con todos los datos de monitoring, con las ubicaciones como claves.
  * @returns {Array<object>} Un array de objetos de serie, listo para ser usado en la configuración de un gráfico ApexCharts.
  * @example ```return [{ "name": "Curuguaty'y", "data": [ { "x": "Nov-01", "y": 1362.02 }, { "x": "Nov-02", "y": 1433.9 },... ] } ] ```
  */
 export function seriesGen(param, devicesData, data) {
   const series = [];
   devicesData.forEach(device => {
-    if (data && data[device.ubicacion]) {
+    if (data && data[device.location]) {
       series.push({
-        name: device.rio,
-        data: data[device.ubicacion].map(d => {
+        name: device.riverName,
+        data: data[device.location].map(d => {
           return {
             x: yValueGen(d),
-            y: parseFloat(d[param.cod].toFixed(2)),
+            y: (d[param.code] == null ? null : Number(d[param.code].toFixed(2))),
           }
         }),
       });
@@ -44,13 +44,13 @@ export function yValueGen(readData) {
 
 /**
  * Genera el título para el eje Y de un gráfico.
- * @param {object} param - El objeto del parámetro seleccionado (ej. { cod: 'ph', desc: 'pH' }).
+ * @param {object} param - El objeto del parámetro seleccionado (ej. { code: 'ph', label: 'pH' }).
  * @param {object} ranges - Configuración de rangos para los valores de los parámetros.
  * @returns {object} Un objeto de configuración con el título.
  */
 export function yaxisGen(param, ranges) {
-  const toValue = Math.max.apply(null, ranges[param.cod].map(r => r.to));
-  const title = { text: `Valores de ${param.desc}` };
+  const toValue = Math.max.apply(null, ranges[param.code].map(r => r.to));
+  const title = { text: `Valores de ${param.label}` };
   return { title, min: 0, max: toValue };
 }
 
@@ -75,7 +75,7 @@ export function xaxisGen(series) {
  */
 export function annotationsGen(param, ranges) {
   const annotations = {
-    yaxis: ranges[param.cod].map(a => {
+    yaxis: ranges[param.code].map(a => {
       return {
         y: a.from,
         y2: a.to,
