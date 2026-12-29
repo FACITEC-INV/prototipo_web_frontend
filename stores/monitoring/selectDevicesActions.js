@@ -1,5 +1,5 @@
 import { apiFetch as fetch } from "@/lib/api";
-import { notify } from "../notification/notify";
+import { notify } from "./notify";
 import { $allDevices, $devicesStatus, $selectedRiver, $selectedRiversList } from "./selectDevicesStatus";
 
 const URLBASE = `${process.env.NEXT_PUBLIC_API_BASE}/devices`;

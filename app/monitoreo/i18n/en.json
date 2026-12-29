@@ -1,0 +1,107 @@
+{
+  "language": "Dashboard language",
+  "filters": {
+    "title": "Parameter selection",
+    "parameters": "Parameters",
+    "river": "Select a river",
+    "addRiver": "Add river",
+    "removeRiver": "Remove river {river}",
+    "query": "Query",
+    "year": "Year",
+    "month": "Month",
+    "day": "Day"
+  },
+  "parameters": {
+    "ec": "Conductivity",
+    "do": "Dissolved oxygen",
+    "ph": "pH",
+    "temp": "Temperature",
+    "tds": "Total dissolved solids",
+    "turb": "Turbidity"
+  },
+  "chart": {
+    "empty": "Select filters to display data.",
+    "axis": "{parameter} values",
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "toolbar": {
+      "exportToSVG": "Download SVG",
+      "exportToPNG": "Download PNG",
+      "exportToCSV": "Download CSV",
+      "menu": "Menu",
+      "selection": "Selection",
+      "selectionZoom": "Selection zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "pan": "Pan",
+      "reset": "Reset zoom"
+    }
+  },
+  "subscription": {
+    "title": "Subscription",
+    "description": "Subscribe to receive alerts about river conditions!",
+    "name": "Name",
+    "namePlaceholder": "Enter your name",
+    "organization": "Organization",
+    "organizationPlaceholder": "Enter your organization",
+    "email": "Email address",
+    "emailPlaceholder": "Enter your email address",
+    "submit": "Subscribe"
+  },
+  "map": {
+    "title": "Monitoring device location map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "device": "Monitoring device"
+  },
+  "validation": {
+    "required": "Required field",
+    "requiredDate": "Required",
+    "min3": "Minimum 3 characters",
+    "min4": "Minimum 4 characters",
+    "max20": "Maximum 20 characters",
+    "max50": "Maximum 50 characters",
+    "number": "Invalid number",
+    "yearNumber": "Year must be a number",
+    "yearMinimum": "Year>=2024",
+    "yearMaximum": "Year<={value}",
+    "monthNumber": "Month must be a number",
+    "monthMinimum": "Month>=0",
+    "monthMaximum": "Month<={value}",
+    "dayNumber": "Day must be a number",
+    "dayMinimum": "Day>=0",
+    "dayMaximum": "Day<={value}",
+    "river": "Select a river.",
+    "parameters": "Select at least one parameter"
+  },
+  "notifications": {
+    "dateErrors": "Please correct the date errors.",
+    "riverErrors": "Please correct the errors in river selection.",
+    "parameterErrors": "Please correct the errors in parameter selection.",
+    "querySuccess": "Query completed successfully.",
+    "noData": "No data was found for the selected criteria.",
+    "queryFailed": "Failed to query data for {value}.",
+    "deviceListFailed": "Failed to retrieve the device list",
+    "serverError": "Server error",
+    "loadFailed": "Failed to retrieve data",
+    "selectRiver": "Select a river",
+    "deviceNotFound": "Error selecting the river. Device not found",
+    "queryAgain": "Please run the query again to view data for this river.",
+    "formErrors": "Please correct the errors in the form",
+    "alreadySubscribed": "Warning! The name or email address entered is already registered",
+    "submitFailed": "Failed to submit the form",
+    "saved": "Data saved successfully!",
+    "submitError": "An error occurred while submitting the form"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "Incorrect credentials.",
+    "ENTITY_NOT_FOUND": "The requested record was not found.",
+    "INVALID_REQUEST": "Please check the submitted data.",
+    "INVALID_BATCH": "The readings batch is invalid.",
+    "TOKEN_EXPIRED": "Your session has expired.",
+    "TOKEN_INVALID": "Your session is invalid.",
+    "ACCESS_DENIED": "You do not have permission to perform this operation.",
+    "INTERNAL_ERROR": "A server error occurred.",
+    "NETWORK_ERROR": "Could not connect to the server.",
+    "UNKNOWN_ERROR": "The operation could not be completed."
+  }
+}

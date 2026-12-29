@@ -1,4 +1,6 @@
 'use client'
+import { useDashboardLanguage } from "../i18n/LanguageProvider";
+
 
 import { handleDayInputChange, handleMonthInputChange, handleYearInputChange } from "@/stores/monitoring/dateInputAction";
 import {
@@ -9,6 +11,7 @@ import {
 import { useStore } from "@nanostores/react";
 
 const DateInput = () => {
+  const { t, translateMessage } = useDashboardLanguage();
   const year = useStore($yearsStatus);
   const month = useStore($monthStatus);
   const day = useStore($dayStatus);
@@ -17,12 +20,12 @@ const DateInput = () => {
 
   return (
     <div className="flex flex-col lg:flex-row md:justify-center lg:items-center lg:mb-4 lg:gap-2">
-      Año:
+      {t("filters.year")}:
       <div>
         <div>
           <input
             type="number"
-            placeholder="Año"
+            placeholder={t("filters.year")}
             className={`input input-sm ${errors.year ? 'input-error' : ''}`}
             value={year}
             onChange={e => handleYearInputChange(e)}
@@ -30,14 +33,14 @@ const DateInput = () => {
             max={currentYear}
           />
         </div>
-        {errors.year && <span className="text-xs text-error mt-1">{errors.year}</span>}
+        {errors.year && <span className="text-xs text-error mt-1">{translateMessage(errors.year)}</span>}
       </div>
-      Mes:
+      {t("filters.month")}:
       <div>
         <div>
           <input
             type="number"
-            placeholder="Mes"
+            placeholder={t("filters.month")}
             className={`input input-sm ${errors.month ? 'input-error' : ''}`}
             value={month === 0 ? '' : month}
             onChange={e => handleMonthInputChange(e)}
@@ -45,14 +48,14 @@ const DateInput = () => {
             max={12}
           />
         </div>
-        {errors.month && <span className="text-xs text-error mt-1">{errors.month}</span>}
+        {errors.month && <span className="text-xs text-error mt-1">{translateMessage(errors.month)}</span>}
       </div>
-      Día:
+      {t("filters.day")}:
       <div>
         <div>
           <input
             type="number"
-            placeholder="Día"
+            placeholder={t("filters.day")}
             className={`input input-sm ${errors.day ? 'input-error' : ''}`}
             value={day === 0 ? '' : day}
             onChange={e => handleDayInputChange(e)}
@@ -60,7 +63,7 @@ const DateInput = () => {
             max={31}
           />
         </div>
-        {errors.day && <span className="text-xs text-error mt-1">{errors.day}</span>}
+        {errors.day && <span className="text-xs text-error mt-1">{translateMessage(errors.day)}</span>}
       </div>
     </div>
   )

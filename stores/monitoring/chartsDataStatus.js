@@ -5,7 +5,7 @@ import { $qualityRanges } from "./qualityRangesStatus";
 import { $monitoringData } from "./queryStatus";
 import { $selectedRiversList } from "./selectDevicesStatus";
 import { $paramsStatus } from "./selectParametersStatus";
-import { notify } from "../notification/notify";
+import { notify } from "./notify";
 import { $initialQueryMade } from "./formStatus";
 
 /** Almacena los datos de los gráficos generados en el effect */

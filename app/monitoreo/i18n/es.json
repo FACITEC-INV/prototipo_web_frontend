@@ -1,0 +1,107 @@
+{
+  "language": "Idioma del dashboard",
+  "filters": {
+    "title": "Selección de parámetros",
+    "parameters": "Parámetros",
+    "river": "Seleccione un río",
+    "addRiver": "Agregar río",
+    "removeRiver": "Quitar río {river}",
+    "query": "Consultar",
+    "year": "Año",
+    "month": "Mes",
+    "day": "Día"
+  },
+  "parameters": {
+    "ec": "Conductividad",
+    "do": "Oxígeno disuelto",
+    "ph": "pH",
+    "temp": "Temperatura",
+    "tds": "Sólidos disueltos totales",
+    "turb": "Turbidez"
+  },
+  "chart": {
+    "empty": "Seleccione los filtros para visualizar los datos.",
+    "axis": "Valores de {parameter}",
+    "months": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+    "toolbar": {
+      "exportToSVG": "Descargar SVG",
+      "exportToPNG": "Descargar PNG",
+      "exportToCSV": "Descargar CSV",
+      "menu": "Menú",
+      "selection": "Selección",
+      "selectionZoom": "Ampliar selección",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "pan": "Desplazar",
+      "reset": "Restablecer zoom"
+    }
+  },
+  "subscription": {
+    "title": "Subscripción",
+    "description": "Suscríbete para recibir alertas sobre la situación de los ríos!",
+    "name": "Nombre",
+    "namePlaceholder": "Ingrese su nombre",
+    "organization": "Organización",
+    "organizationPlaceholder": "Ingrese su organización",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "Ingrese su correo electrónico",
+    "submit": "Suscribirse"
+  },
+  "map": {
+    "title": "Mapa de ubicación de los dispositivos de monitoreo",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "device": "Dispositivo de monitoreo"
+  },
+  "validation": {
+    "required": "Campo obligatorio",
+    "requiredDate": "Obligatorio",
+    "min3": "Mínimo 3 caracteres",
+    "min4": "Mínimo 4 caracteres",
+    "max20": "Máximo 20 caracteres",
+    "max50": "Máximo 50 caracteres",
+    "number": "Número inválido",
+    "yearNumber": "Año=número",
+    "yearMinimum": "Año>=2024",
+    "yearMaximum": "Año<={value}",
+    "monthNumber": "Mes=número",
+    "monthMinimum": "Mes>=0",
+    "monthMaximum": "Mes<={value}",
+    "dayNumber": "Día=número",
+    "dayMinimum": "Día>=0",
+    "dayMaximum": "Día<={value}",
+    "river": "Seleccione un río.",
+    "parameters": "Seleccione al menos un parámetro"
+  },
+  "notifications": {
+    "dateErrors": "Por favor, corrija los errores en la fecha.",
+    "riverErrors": "Por favor, corrija los errores en la selección de ríos.",
+    "parameterErrors": "Por favor, corrija los errores en la selección de parámetros.",
+    "querySuccess": "Consulta realizada con éxito.",
+    "noData": "No se encontraron datos para los criterios seleccionados.",
+    "queryFailed": "Error al consultar datos para {value}.",
+    "deviceListFailed": "Error al intentar el listado de dispositivos",
+    "serverError": "Error en el servidor",
+    "loadFailed": "Error al intentar obtener los datos",
+    "selectRiver": "Seleccione un río",
+    "deviceNotFound": "Error al seleccionar el río. No se encuentra el dispositivo",
+    "queryAgain": "Para ver los datos de este río, por favor vuelva a consultar.",
+    "formErrors": "Por favor, corrija los errores en el formulario",
+    "alreadySubscribed": "Atención! El nombre o el correo electrónico ingresados ya están registrados",
+    "submitFailed": "Error al enviar el formulario",
+    "saved": "Datos guardados correctamente!",
+    "submitError": "Ocurrió un error al enviar el formulario"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "Credenciales incorrectas.",
+    "ENTITY_NOT_FOUND": "No se encontró el registro solicitado.",
+    "INVALID_REQUEST": "Revise los datos enviados.",
+    "INVALID_BATCH": "El lote de lecturas no es válido.",
+    "TOKEN_EXPIRED": "La sesión ha vencido.",
+    "TOKEN_INVALID": "La sesión no es válida.",
+    "ACCESS_DENIED": "No tiene permiso para realizar esta operación.",
+    "INTERNAL_ERROR": "Ocurrió un error en el servidor.",
+    "NETWORK_ERROR": "No se pudo conectar con el servidor.",
+    "UNKNOWN_ERROR": "No se pudo completar la operación."
+  }
+}

@@ -3,7 +3,7 @@ import { $errorSelectDevicesStatus, $selectedRiversList } from './selectDevicesS
 import { $errorParams, } from './selectParametersStatus';
 import { $dayStatus, $errorsDateInputStatus, $monthStatus, $yearsStatus } from './dateInputStatus';
 import { $isQueryLoading, $monitoringData, $queryError } from './queryStatus';
-import { notify } from '../notification/notify';
+import { notify } from './notify';
 
 const BASE_API_URL = `${process.env.NEXT_PUBLIC_API_BASE}/readings/averages`;
 

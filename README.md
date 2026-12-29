@@ -11,6 +11,12 @@ Este proyecto es la interfaz de usuario (frontend) para un sistema de monitoreo 
 - **Financiamiento:** CONACYT (Consejo Nacional de Ciencia y Tecnología).
 - **Objetivo:** Desarrollar un sistema informático para el monitoreo de la calidad del agua de cauces hídricos utilizando datos obtenidos a través una red de sensores inalámbricos
 
+## Idioma del dashboard de monitoreo
+
+La pantalla `/monitoreo` permite elegir **Español / English** mediante su propio selector. Inicia en español y recuerda la elección en el navegador. La traducción cubre filtros, parámetros, gráficos, mapa, formulario de suscripción, validaciones y notificaciones del dashboard. Conserva los valores ingresados, los filtros y los resultados cargados. Las demás páginas mantienen su presentación en español.
+
+Los textos completos del dashboard se editan en `app/monitoreo/i18n/es.json` y `app/monitoreo/i18n/en.json`, con las mismas claves en ambos archivos. Ejecutar `pnpm test` para verificar contratos y traducciones, y `pnpm build` para compilar.
+
 ## Arquitectura del Proyecto
 
 Este proyecto sigue una arquitectura modular basada en Next.js con el App Router, promoviendo la separación de intereses y la escalabilidad.
