@@ -5,7 +5,7 @@ import { $errorsStatus, $fieldsStatus, $isLoading, $isNew, resetFormStatus } fro
 import { validateForm } from "./formValidator";
 import { $reloadTableData } from "./tableStatus";
 
-const URLBASE = process.env.NEXT_PUBLIC_API_BASE + '/admin/devices';
+const URLBASE = '/admin/devices';
 
 /**
  * Maneja el envío de datos de devices.

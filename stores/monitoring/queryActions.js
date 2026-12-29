@@ -5,7 +5,7 @@ import { $dayStatus, $errorsDateInputStatus, $monthStatus, $yearsStatus } from '
 import { $isQueryLoading, $monitoringData, $queryError } from './queryStatus';
 import { notify } from './notify';
 
-const BASE_API_URL = `${process.env.NEXT_PUBLIC_API_BASE}/readings/averages`;
+const BASE_API_URL = '/readings/averages';
 
 /**
  * Maneja el envío del formulario de consulta de datos de monitoring.

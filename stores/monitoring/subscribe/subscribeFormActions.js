@@ -3,7 +3,7 @@ import { $errorsStatus, $fieldsStatus, $isLoading, resetFormStatus } from "./sub
 import { validateForm } from "./subscribeFormValidator";
 import { notify } from "../notify";
 
-const URLBASE = process.env.NEXT_PUBLIC_API_BASE + '/subscriptions';
+const URLBASE = '/subscriptions';
 
 /**
  * Maneja el envío de datos de subscriptions.

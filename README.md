@@ -17,6 +17,12 @@ La pantalla `/monitoreo` permite elegir **Español / English** mediante su propi
 
 Los textos completos del dashboard se editan en `app/monitoreo/i18n/es.json` y `app/monitoreo/i18n/en.json`, con las mismas claves en ambos archivos. Ejecutar `pnpm test` para verificar contratos y traducciones, y `pnpm build` para compilar.
 
+## Dirección de la API
+
+Cuando se abre el frontend mediante una IP privada, las solicitudes usan automáticamente esa misma IP en el puerto **8080**, con la ruta `/api`. Por ejemplo, `http://192.168.0.25:3000/monitoreo` consulta `http://192.168.0.25:8080/api`. También se admite `localhost`, loopback e IPv6 local. Se toma el host de la URL del navegador, no la IP del equipo del visitante.
+
+Cuando se accede por un dominio público, se usa `NEXT_PUBLIC_API_BASE`. Si no está configurada, se utiliza `/api` en el mismo origen. El protocolo se conserva: un frontend abierto con HTTPS consulta la API local con HTTPS. El backend debe estar disponible en el puerto indicado; no se detectan ni se prueban otros servidores automáticamente. La resolución se realiza en cada solicitud y se aplica al monitoreo, las suscripciones, el inicio de sesión y la administración.
+
 ## Arquitectura del Proyecto
 
 Este proyecto sigue una arquitectura modular basada en Next.js con el App Router, promoviendo la separación de intereses y la escalabilidad.

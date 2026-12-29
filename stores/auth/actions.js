@@ -2,8 +2,7 @@ import { apiFetch as fetch } from "@/lib/api";
 import { $authToken, clearAuthToken, setAuthToken } from "./token";
 import { setUserStatus } from "./status";
 
-const URLBASE = process.env.NEXT_PUBLIC_API_BASE;
-const LOGIN = process.env.NEXT_PUBLIC_LOGIN_ENDPOINT;
+const LOGIN = process.env.NEXT_PUBLIC_LOGIN_ENDPOINT || '/auth/login';
 
 /**
  * Maneja el inicio de sesión del usuario.
@@ -15,7 +14,7 @@ export const login = async (username, password) => {
     if (!username || !password)
       throw new Error("Falta el nombre de usuario o el password");
 
-    const res = await fetch(`${URLBASE}${LOGIN}`, {
+    const res = await fetch(LOGIN, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

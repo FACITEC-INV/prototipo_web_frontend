@@ -2,7 +2,7 @@ import { apiFetch as fetch } from "@/lib/api";
 import { notify } from "./notify";
 import { $allDevices, $devicesStatus, $selectedRiver, $selectedRiversList } from "./selectDevicesStatus";
 
-const URLBASE = `${process.env.NEXT_PUBLIC_API_BASE}/devices`;
+const URLBASE = '/devices';
 
 /**
  * Recupera los devices desde la API y los almacena en el estado.

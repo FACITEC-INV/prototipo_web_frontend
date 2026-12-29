@@ -10,7 +10,7 @@ import {
 import { validateForm } from "./formValidator";
 import { $reloadTableData } from "./tableStatus";
 
-const URLBASE = process.env.NEXT_PUBLIC_API_BASE + '/admin/users';
+const URLBASE = '/admin/users';
 
 /**
  * Maneja el envío de datos de devices.

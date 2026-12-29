@@ -5,7 +5,7 @@ import { $detailDevice, $detailOpen } from "./detailStatus";
 import { loadFormStatus, resetFormStatus } from "./formStatus";
 import { $tableData, $reloadTableData, $searchTerm } from "./tableStatus";
 
-const URLBASE = process.env.NEXT_PUBLIC_API_BASE + '/admin/devices';
+const URLBASE = '/admin/devices';
 
 /**
  * Obtiene los datos para la tabla desde el servidor.
